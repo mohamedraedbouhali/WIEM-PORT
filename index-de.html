@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Wiem BOUHALI</title>
+        <link rel="icon" type="image/png" href="assets/img/fav.png">
+        <link rel="stylesheet" href="assets/css/styles.css">
+        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    </head>
+    <body>
+
+        <!-- Scroll progress bar -->
+        <div id="scroll-progress"></div>
+
+        <!--===== HEADER =====-->
+        <header class="l-header">
+            <nav class="nav bd-grid">
+                <a href="#home" class="nav__logo">Wiem <span>BOUHALI</span></a>
+
+                <div class="nav__menu" id="nav-menu">
+                    <ul class="nav__list">
+                        <li><a href="#home"      class="nav__link active-link">Start</a></li>
+                        <li><a href="#about"     class="nav__link">Über mich</a></li>
+                        <li><a href="#work"      class="nav__link">Erfahrung</a></li>
+                        <li><a href="#education" class="nav__link">Ausbildung</a></li>
+                        <li><a href="#skills"    class="nav__link">Kompetenzen</a></li>
+                        <li><a href="#contact"   class="nav__link">Kontakt</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav__lang-group">
+                    <a href="index.html" id="lang-switch" class="nav__lang" aria-label="Zu Englisch wechseln">EN</a>
+                    <a href="index-fr.html" id="lang-switch-fr" class="nav__lang" aria-label="Passer au français">FR</a>
+                    <a href="index-ar.html" id="lang-switch-ar" class="nav__lang" aria-label="التبديل إلى العربية">AR</a>
+                    <a href="index-es.html" id="lang-switch-es" class="nav__lang" aria-label="Cambiar a español">ES</a>
+                </div>
+                <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-menu">
+                    <i class='bx bx-menu'></i>
+                </button>
+            </nav>
+        </header>
+
+        <main class="l-main">
+
+            <!--===== HOME =====-->
+            <section class="home bd-grid" id="home">
+                <!-- Background ambient blobs -->
+                <div class="home__blob-bg"></div>
+
+                <!-- Text content -->
+                <div class="home__data">
+                    <h1 class="home__title">
+                        Hallo, ich bin<br>
+                        <span class="home__title-color">Wiem BOUHALI</span>
+                    </h1>
+
+                    <p class="home__profession">
+                        <strong>Senior Qualitätsingenieurin</strong><br>
+                        IATF 16949 · ISO 9001 · Six Sigma Black Belt
+                    </p>
+
+                    <div class="home__stats">
+                        <div class="home__stat">
+                            <span class="home__stat-num">5+</span>
+                            <span class="home__stat-label">Jahre Erfahrung</span>
+                        </div>
+                        <div class="home__stat">
+                            <span class="home__stat-num">3</span>
+                            <span class="home__stat-label">Unternehmen</span>
+                        </div>
+                        <div class="home__stat">
+                            <span class="home__stat-num">IATF</span>
+                            <span class="home__stat-label">Zertifiziert</span>
+                        </div>
+                    </div>
+
+                    <div class="home__actions">
+                        <a href="#contact" class="button button--primary button--flex">
+                            Kontakt <i class='bx bx-send'></i>
+                        </a>
+                        <a href="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/5b1cb758-2ee7-4757-bae1-881d147185d2/WiemBouhaliCV-2026-1769636585561.pdf"
+                           target="_blank"
+                           class="button button--outline button--flex">
+                            Lebenslauf <i class='bx bx-download'></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero image -->
+                <div class="home__img">
+                    <div class="home__img-frame">
+                        <div class="home__img-ring"></div>
+                        <div class="home__img-shadow"></div>
+                        <img src="assets/img/work.png" alt="Wiem BOUHALI - Qualitätsingenieurin">
+
+                        <div class="home__badge">
+                            <div class="home__badge-icon"><i class='bx bx-award'></i></div>
+                            <div>
+                                <div class="home__badge-text">INNORPI Patent</div>
+                                <div class="home__badge-sub">Nr. 25637</div>
+                            </div>
+                        </div>
+
+                        <div class="home__badge2">
+                            <div class="home__badge2-icon"><i class='bx bx-certification'></i></div>
+                            <div>
+                                <div class="home__badge-text">IATF 16949</div>
+                                <div class="home__badge-sub">Zertifiziert</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--===== ABOUT =====-->
+            <section class="about section" id="about">
+                <div class="about__bg-decor"></div>
+
+                <div class="about__header bd-grid">
+                    <div class="about__header-tag"><i class='bx bx-user-circle'></i> Über mich</div>
+                    <h2 class="about__section-title">Senior Qualitätsingenieurin</h2>
+                    <p class="about__section-sub">Operative Exzellenz in der Fertigungsindustrie vorantreiben</p>
+                </div>
+
+                <div class="about__container bd-grid">
+
+                    <!-- LEFT: image column -->
+                    <div class="about__img-col">
+                        <!-- Stats row below image -->
+                        <div class="about__stats-row">
+                            <div class="about__stat-card">
+                                <span class="about__stat-num">5+</span>
+                                <span class="about__stat-label">Jahre Erfahrung</span>
+                            </div>
+                            <div class="about__stat-divider"></div>
+                            <div class="about__stat-card">
+                                <span class="about__stat-num">3</span>
+                                <span class="about__stat-label">Unternehmen</span>
+                            </div>
+                            <div class="about__stat-divider"></div>
+                            <div class="about__stat-card">
+                                <span class="about__stat-num">4</span>
+                                <span class="about__stat-label">Zertifizierungen</span>
+                            </div>
+                        </div>
+
+                        <!-- Floating badge -->
+                        <div class="about__float about__float--badge">
+                            <div class="about__float-icon"><i class='bx bx-trophy'></i></div>
+                            <div>
+                                <div class="about__float-num">INNORPI Patent</div>
+                                <div class="about__float-label">Nr. 25637</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: content column -->
+                    <div class="about__data">
+
+                        <p class="about__bio">
+                            Mit Leidenschaft für operative Exzellenz bin ich Senior Qualitätsingenieurin mit über <strong>5 Jahren Erfahrung</strong> in der Fertigungs- und Elektronikindustrie. Meine Expertise deckt den gesamten Qualitätszyklus ab: von der Produktqualifizierung über das Management von Kundenaudits bis hin zu kontinuierlicher Verbesserung und <strong>IATF 16949</strong>-Zertifizierung.
+                        </p>
+
+                        <!-- Key achievements timeline-style -->
+                        <div class="about__achievements">
+                            <div class="about__achievement">
+                                <div class="about__achievement-icon">
+                                    <i class='bx bx-trophy'></i>
+                                </div>
+                                <div class="about__achievement-line"></div>
+                                <div class="about__achievement-body">
+                                    <span class="about__achievement-tag">Innovation</span>
+                                    <strong>Patentierte Erfinderin</strong>
+                                    <p>INNORPI-Erfindungspatent Nr. 25637 für eine innovative industrielle Lösung.</p>
+                                </div>
+                            </div>
+                            <div class="about__achievement">
+                                <div class="about__achievement-icon about__achievement-icon--purple">
+                                    <i class='bx bx-check-shield'></i>
+                                </div>
+                                <div class="about__achievement-line"></div>
+                                <div class="about__achievement-body">
+                                    <span class="about__achievement-tag about__achievement-tag--purple">Zertifizierung</span>
+                                    <strong>IATF 16949 &amp; ISO 9001</strong>
+                                    <p>Vollständige Steuerung der Organisationszertifizierung von Beginn bis zur erfolgreichen Erlangung.</p>
+                                </div>
+                            </div>
+                            <div class="about__achievement">
+                                <div class="about__achievement-icon about__achievement-icon--teal">
+                                    <i class='bx bx-trending-up'></i>
+                                </div>
+                                <div class="about__achievement-line"></div>
+                                <div class="about__achievement-body">
+                                    <span class="about__achievement-tag about__achievement-tag--teal">Zertifizierung</span>
+                                    <strong>Six Sigma Black Belt</strong>
+                                    <p>DMAIC- und PDCA-Initiativen mit messbaren Einsparungen in der Produktion.</p>
+                                </div>
+                            </div>
+                            <div class="about__achievement">
+                                <div class="about__achievement-icon about__achievement-icon--orange">
+                                    <i class='bx bx-group'></i>
+                                </div>
+                                <div class="about__achievement-line"></div>
+                                <div class="about__achievement-body">
+                                    <span class="about__achievement-tag about__achievement-tag--orange">Führung</span>
+                                    <strong>Funktionsübergreifendes Management</strong>
+                                    <p>Führung interdisziplinärer Teams hin zu anspruchsvollen Qualitätszielen.</p>
+                                </div>
+                            </div>
+                            <div class="about__achievement">
+                                <div class="about__achievement-icon">
+                                    <i class='bx bx-heart'></i>
+                                </div>
+                                <div class="about__achievement-body">
+                                    <span class="about__achievement-tag">Vereinsleben</span>
+                                    <strong>Gesellschaftliches Engagement</strong>
+                                    <p>Leiterin bei den Tunesischen Pfadfindern, Mitglied des Tunesischen Roten Halbmonds und Mitglied der AVSPC Tunis.</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Languages visual pills -->
+                        <div class="about__langs">
+                            <span class="about__lang-pill about__lang-pill--ar">🇹🇳 Arabisch <em>Muttersprache</em></span>
+                            <span class="about__lang-pill about__lang-pill--fr">🇫🇷 Französisch <em>Fließend</em></span>
+                            <span class="about__lang-pill about__lang-pill--en">🇬🇧 Englisch <em>Beruflich</em></span>
+                            <span class="about__lang-pill about__lang-pill--de">🇩🇪 Deutsch <em>Grundkenntnisse</em></span>
+                        </div>
+
+                    </div>
+
+                
+                </div>
+            </section>
+
+            <!--===== WORK EXPERIENCE =====-->
+            <section class="work section" id="work">
+                <h2 class="section-title"><span>Berufserfahrung</span></h2>
+
+                <div class="work__timeline bd-grid">
+
+                    <!-- TIS ALL CIRCUITS -->
+                    <div class="work__item">
+                        <div class="work__dot"></div>
+                        <div class="work__card">
+                            <div class="work__card-header">
+                                <h3 class="work__card-title">Tis ALL Circuits</h3>
+                                <span class="work__current-badge">
+                                    <span class="work__current-dot"></span>
+                                    Aktuelle Position
+                                </span>
+                            </div>
+                            <div class="work__role">Qualitätsprojekt-Ingenieurin</div>
+                            <div class="work__meta">
+                                <span class="work__badge work__badge--period"><i class='bx bx-calendar'></i> Feb 2024 – Heute</span>
+                                <span class="work__badge work__badge--location"><i class='bx bx-map'></i> Tunis, Tunesien</span>
+                            </div>
+                            <div class="work__description">
+                                <div class="work__description-inner">
+                                    <ul>
+                                        <li>Sicherstellung der Produktqualität während Industrialisierung und/oder Änderungen (ECR) bis zum SOP-Start.</li>
+                                        <li>Identifikation und Validierung von Kundenqualitätsanforderungen durch regelmäßige Reviews.</li>
+                                        <li>Sicherstellung der Umsetzung und Einhaltung von Kunden-/Normanforderungen, QSSE-Managementsystem und Qualitätsprozessen (APQP, AMDEC usw.).</li>
+                                        <li>Sicherstellung der Anwendung von Qualitätsverfahren in Industrialisierungsphasen (APQP, Kontrollplan, PPAP, Fertigungsdossier, Projekt-Checkliste).</li>
+                                        <li>Leitung von Arbeitsgruppen zur Lösung identifizierter Probleme während PRS und Prozessaudits.</li>
+                                        <li>Sicherstellung der Umsetzung aller Mittel (Verfahren, Arbeitsanweisungen, Überwachungsplan, Poka-Yoke, Kontrollpläne) in der Produktion für DMS.</li>
+                                        <li>Steuerung und Validierung von Kontrollen/Analysen für alle Aktivitäten an neuen/bestehenden Anlagen vor Serienstart.</li>
+                                        <li>Erstellung von Schulungsmaterialien und Training des "Quality Production"-Personals zur Sicherstellung der Produktqualität während DMS.</li>
+                                        <li>Teilnahme an Industrialisierungsreviews neuer Produkte mit Feedback zur frühzeitigen Erkennung von Prozessproblemen.</li>
+                                        <li>Steuerung aller Qualitätsereignisse einschließlich Auditvorbereitung (UL, CSA, interne Audits, FDPR, Gemba-Check).</li>
+                                        <li>Mitwirkung beim Änderungsmanagement und bei der Erstellung von Benachrichtigungen.</li>
+                                        <li>Sicherstellung pünktlicher Serienstarts gemäß internen Verfahren und kundenspezifischen Anforderungen.</li>
+                                        <li>Sicherstellung der Erfassung aller Prozess-/Test-/Fähigkeitsparameter und FPY-Werte in jedem Fertigungsschritt während DMS.</li>
+                                        <li>Management von Warnungen, Vorfällen und Kundenreklamationen über den gesamten Serienlebenszyklus des Produkts.</li>
+                                        <li>Koordination der Analyse von Kundenproblemen, Ermittlung von Ursachen und Umsetzung von Korrekturmaßnahmen (8D- oder PDCA-Berichte).</li>
+                                        <li>Pflege, Umsetzung und kontinuierliche Verbesserung des IMS gemäß ISO 9001, ISO 14001 und IATF 16949.</li>
+                                        <li>Leitung und Teilnahme an internen und externen Audits sowie Nachverfolgung von Korrekturmaßnahmen.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button class="work__toggle">
+                                <span>Mehr anzeigen</span>
+                                <i class='bx bx-chevron-down'></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- HALUNG TECHNICS -->
+                    <div class="work__item">
+                        <div class="work__dot"></div>
+                        <div class="work__card">
+                            <div class="work__card-header">
+                                <h3 class="work__card-title">Halung Technics Tunis</h3>
+                            </div>
+                            <div class="work__role">Qualitätsprozess-Ingenieurin</div>
+                            <div class="work__meta">
+                                <span class="work__badge work__badge--period"><i class='bx bx-calendar'></i> Sep 2022 – Feb 2024</span>
+                                <span class="work__badge work__badge--location"><i class='bx bx-map'></i> Tunis, Tunesien</span>
+                            </div>
+                            <div class="work__description">
+                                <div class="work__description-inner">
+                                    <ul>
+                                        <li>Erstellung von Qualifizierungs-/Validierungsplänen für Produkt und Prozess.</li>
+                                        <li>Untersuchung von Qualitätsproblemen bei Lieferanten, Fertigung und Kunden zur Ableitung notwendiger Maßnahmen.</li>
+                                        <li>Erstellung statistisch basierter Stichprobenpläne zur Sicherstellung der Produktqualität.</li>
+                                        <li>Treffen von Qualitätsentscheidungen (Annahme oder Ablehnung) auf Basis definierter Kontrollkriterien.</li>
+                                        <li>Durchführung routinemäßiger Qualitätsprüfungen an Industrieartikeln.</li>
+                                        <li>Pflege und Organisation aller Aufzeichnungen, Dokumentationen und Dateien im Zusammenhang mit Qualitätsengineering und Prüfaufgaben.</li>
+                                        <li>Aktualisierung von FMEA, Überwachungsplan und Qualitätsverfahren.</li>
+                                        <li>Vorbereitung von PPAP-Dokumenten.</li>
+                                        <li>Freigabe von Produktionseinrichtungen.</li>
+                                        <li>Freigabe von Mustern/Prototypen.</li>
+                                        <li>Bearbeitung von 8D/Reklamationen.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button class="work__toggle">
+                                <span>Mehr anzeigen</span>
+                                <i class='bx bx-chevron-down'></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- COFAT -->
+                    <div class="work__item">
+                        <div class="work__dot"></div>
+                        <div class="work__card">
+                            <div class="work__card-header">
+                                <h3 class="work__card-title">COFAT Tunis</h3>
+                            </div>
+                            <div class="work__role">Qualitätsingenieurin</div>
+                            <div class="work__meta">
+                                <span class="work__badge work__badge--period"><i class='bx bx-calendar'></i> Jan 2021 – Aug 2022</span>
+                                <span class="work__badge work__badge--location"><i class='bx bx-map'></i> Tunis, Tunesien</span>
+                            </div>
+                            <div class="work__description">
+                                <div class="work__description-inner">
+                                    <ul>
+                                        <li>Erstellung von Qualifizierungs-/Validierungsplänen für Produkt und Prozess.</li>
+                                        <li>Untersuchung von Qualitätsproblemen bei Lieferanten, Fertigung und Kunden zur Festlegung notwendiger Maßnahmen.</li>
+                                        <li>Entwicklung und kontinuierliche Verbesserung von Fertigungsprozessen.</li>
+                                        <li>Erstellung statistisch basierter Stichprobenpläne zur Sicherstellung der Produktqualität.</li>
+                                        <li>Treffen von Qualitätsentscheidungen (Annahme oder Ablehnung) auf Basis definierter Kontrollkriterien.</li>
+                                        <li>Prüfung von Produktionsaufzeichnungen auf Genauigkeit und Konformität.</li>
+                                        <li>Durchführung routinemäßiger Qualitätsprüfungen an Industrie- und Handelsartikeln.</li>
+                                        <li>Pflege und Organisation aller Aufzeichnungen, Dokumentationen und Dateien im Zusammenhang mit Qualitätsengineering und Prüfaufgaben.</li>
+                                        <li>Aktualisierung von FMEA, Überwachungsplan und Qualitätsverfahren.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button class="work__toggle">
+                                <span>Mehr anzeigen</span>
+                                <i class='bx bx-chevron-down'></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!--===== EDUCATION =====-->
+            <section class="education section" id="education">
+                <h2 class="section-title"><span>Ausbildung</span></h2>
+
+                <div class="education__container bd-grid">
+                    <div class="education__card">
+                        <div class="education__icon"><i class='bx bx-buildings'></i></div>
+                        <div class="education__degree">Ingenieurabschluss in Elektrotechnik und Industrieller Informatik</div>
+                        <div class="education__school">Freie Universität Tunis (ULT)</div>
+                        <span class="education__period"><i class='bx bx-calendar'></i> 2017 – 2020</span>
+                    </div>
+
+                    <div class="education__card">
+                        <div class="education__icon"><i class='bx bx-dna'></i></div>
+                        <div class="education__degree">Bachelor in Biomedizintechnik</div>
+                        <div class="education__school">Höheres Institut für Medizintechnologien in Tunis (ISTMT)</div>
+                        <span class="education__period"><i class='bx bx-calendar'></i> 2014 – 2017</span>
+                    </div>
+                </div>
+            </section>
+
+            <!--===== SKILLS =====-->
+            <section class="skills section" id="skills">
+                <h2 class="section-title"><span>Kompetenzen</span></h2>
+
+                <div class="skills__grid bd-grid">
+
+                    <div class="skills__card">
+                        <div class="skills__card-header">
+                            <div class="skills__card-icon"><i class='bx bx-check-shield'></i></div>
+                            <span class="skills__card-title">Qualitätssysteme</span>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">IATF 16949 / ISO 9001</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">Integriertes Managementsystem (IMS)</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">Kunden- und interne Audits</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="skills__card">
+                        <div class="skills__card-header">
+                            <div class="skills__card-icon"><i class='bx bx-cog'></i></div>
+                            <span class="skills__card-title">Werkzeuge und Methoden</span>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">APQP, PPAP, FMEA, MSA, SPC</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">8D, PDCA, DMAIC, QRQC</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">5 Why, Ishikawa</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="skills__card">
+                        <div class="skills__card-header">
+                            <div class="skills__card-icon"><i class='bx bx-brain'></i></div>
+                            <span class="skills__card-title">Fachkompetenzen</span>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">Poka-Yoke und Qualifizierung</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">SAP QM Modul</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="skills__card">
+                        <div class="skills__card-header">
+                            <div class="skills__card-icon"><i class='bx bx-group'></i></div>
+                            <span class="skills__card-title">Soziale Kompetenzen</span>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">Führung</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">Kommunikation</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skills__item">
+                            <div class="skills__item-header">
+                                <span class="skills__item-name">Stressmanagement</span>
+                                <span class="skills__item-pct">100%</span>
+                            </div>
+                            <div class="skills__bar-track"><div class="skills__bar-fill" data-width="100"></div></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!--===== CONTACT =====-->
+        <section class="contact section" id="contact">
+            <h2 class="section-title"><span>Kontakt</span></h2>
+
+            <div class="contact__grid bd-grid">
+
+                <div class="contact__card">
+                    <div class="contact__card-icon"><i class='bx bx-envelope'></i></div>
+                    <div class="contact__card-title">E-Mail</div>
+                    <a href="mailto:bouhaliwiem@gmail.com" class="contact__card-detail">bouhaliwiem@gmail.com</a>
+                </div>
+
+                <div class="contact__card">
+                    <div class="contact__card-icon"><i class='bx bx-phone'></i></div>
+                    <div class="contact__card-title">Telefon</div>
+                    <span class="contact__card-detail">+216 58 062 680</span>
+                </div>
+                <div class="contact__card">
+                    <div class="contact__card-icon"><i class='bx bxl-linkedin'></i></div>
+                    <div class="contact__card-title">LinkedIn</div>
+                    <a href="https://www.linkedin.com/in/wiembouhali/" target="_blank" class="contact__card-detail">linkedin.com/in/wiembouhali</a>
+                </div>            
+            </div>
+        </section>
+
+        <!--===== FOOTER =====-->
+        <footer class="footer">
+            <div class="footer__logo">Wiem BOUHALI</div>
+            <div class="footer__tagline">Qualitätsprojekt-Ingenieurin</div>
+            <div class="footer__divider"></div>
+            <p class="footer__copy">&#169; 2026 Wiem BOUHALI · Alle Rechte vorbehalten</p>
+        </footer>
+
+        <script src="https://unpkg.com/scrollreveal"></script>
+        <script src="assets/js/main.js"></script>
+    </body>
+</html>
