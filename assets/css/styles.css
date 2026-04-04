@@ -2039,12 +2039,22 @@ a.contact__card-detail:hover { color: var(--purple-500); }
 @media screen and (max-width: 860px) {
   .about__container { grid-template-columns: 1fr; }
   .about__img-col {
-    align-items: center;
+    align-items: flex-start;
     max-width: 380px;
     margin: 0 auto;
     width: 100%;
   }
-  .about__float--badge { right: -8px; top: 16px; }
+  .about__float--badge {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    align-self: flex-start;
+    order: -1;
+    margin: 0 0 var(--space-3) 0;
+    max-width: 100%;
+  }
+  [dir="rtl"] .about__float--badge { align-self: flex-end; }
   .about__data { text-align: left; }
   [dir="rtl"] .about__data { text-align: right; }
   .about__info-grid { grid-template-columns: 1fr; }
