@@ -242,3 +242,229 @@ if (typeof ScrollReveal !== 'undefined') {
   sr.reveal('.skills__card',             { origin: 'bottom', delay: 100, interval: 120 });
   sr.reveal('.contact__card',            { origin: 'bottom', delay: 100, interval: 130 });
 }
+
+/* =========================================
+   DYNAMIC ENHANCEMENTS
+========================================= */
+(function () {
+  const lang = document.documentElement.lang || 'en';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer   = window.matchMedia('(pointer: fine)').matches;
+
+  /* ---------- 1. THEME TOGGLE (light / dark) ---------- */
+  const THEME_KEY = 'portfolio-theme';
+  const themeLabels = {
+    en: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
+    fr: { toDark: 'Passer en mode sombre', toLight: 'Passer en mode clair' },
+    ar: { toDark: 'التبديل إلى الوضع الداكن', toLight: 'التبديل إلى الوضع الفاتح' },
+    es: { toDark: 'Cambiar a modo oscuro', toLight: 'Cambiar a modo claro' },
+    de: { toDark: 'Zum dunklen Modus wechseln', toLight: 'Zum hellen Modus wechseln' }
+  };
+  const tLabels = themeLabels[lang] || themeLabels.en;
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const btn = document.querySelector('.nav__theme');
+    if (btn) {
+      btn.setAttribute('aria-label', theme === 'dark' ? tLabels.toLight : tLabels.toDark);
+      const icon = btn.querySelector('i');
+      if (icon) icon.className = theme === 'dark' ? 'bx bx-sun' : 'bx bx-moon';
+    }
+  }
+
+  const langGroup = document.querySelector('.nav__lang-group');
+  if (langGroup) {
+    const themeBtn = document.createElement('button');
+    themeBtn.type = 'button';
+    themeBtn.className = 'nav__theme';
+    themeBtn.innerHTML = "<i class='bx bx-moon'></i>";
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* private mode */ }
+      applyTheme(next);
+    });
+    langGroup.insertBefore(themeBtn, langGroup.firstChild);
+  }
+
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { /* private mode */ }
+  applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+  /* ---------- 2. AVAILABILITY BADGE (hero) ---------- */
+  const greetingText = {
+    en: 'Open to new opportunities',
+    fr: 'Ouverte aux opportunités',
+    ar: 'منفتحة على فرص جديدة',
+    es: 'Abierta a nuevas oportunidades',
+    de: 'Offen für neue Chancen'
+  };
+  const homeData = document.querySelector('.home__data');
+  if (homeData && !homeData.querySelector('.home__greeting')) {
+    const badge = document.createElement('span');
+    badge.className = 'home__greeting';
+    badge.innerHTML = '<span class="home__greeting-dot"></span>' + (greetingText[lang] || greetingText.en);
+    homeData.insertBefore(badge, homeData.firstChild);
+  }
+
+  /* ---------- 3. TYPEWRITER (hero profession) ---------- */
+  const typePhrases = {
+    en: ['Six Sigma Black Belt', 'IATF 16949 Expert', 'Continuous Improvement Leader'],
+    fr: ['Black Belt Six Sigma', 'Experte IATF 16949', 'Leader en amélioration continue'],
+    ar: ['الحزام الأسود سيكس سيجما', 'خبيرة IATF 16949', 'قائدة التحسين المستمر'],
+    es: ['Black Belt Six Sigma', 'Experta en IATF 16949', 'Líder de mejora continua'],
+    de: ['Six Sigma Black Belt', 'IATF-16949-Expertin', 'Führung in kontinuierlicher Verbesserung']
+  };
+
+  const strongEl = document.querySelector('.home__profession strong');
+  if (strongEl && !reducedMotion) {
+    const base    = strongEl.textContent.trim();
+    const phrases = [base].concat((typePhrases[lang] || typePhrases.en).filter(p => p !== base));
+
+    strongEl.textContent = '';
+    const textEl = document.createElement('span');
+    textEl.className = 'typewriter-text';
+    textEl.textContent = base;
+    const caret = document.createElement('span');
+    caret.className = 'typewriter-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    strongEl.appendChild(textEl);
+    strongEl.appendChild(caret);
+
+    let phraseIndex = 0;
+    let charIndex   = base.length;
+    let deleting    = true;
+
+    function typeTick() {
+      const current = phrases[phraseIndex];
+      if (deleting) {
+        charIndex--;
+        textEl.textContent = current.slice(0, charIndex);
+        if (charIndex <= 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          setTimeout(typeTick, 400);
+        } else {
+          setTimeout(typeTick, 35);
+        }
+      } else {
+        charIndex++;
+        textEl.textContent = phrases[phraseIndex].slice(0, charIndex);
+        if (charIndex >= phrases[phraseIndex].length) {
+          deleting = true;
+          setTimeout(typeTick, 2400);
+        } else {
+          setTimeout(typeTick, 65);
+        }
+      }
+    }
+    setTimeout(typeTick, 2600);
+  }
+
+  /* ---------- 4. ANIMATED COUNTERS ---------- */
+  function animateCounter(el) {
+    const text  = el.textContent.trim();
+    const match = text.match(/^(\d+)(.*)$/);
+    if (!match) return;
+    const target = parseInt(match[1], 10);
+    const suffix = match[2] || '';
+    if (reducedMotion || target <= 0) return;
+
+    const duration = 1400;
+    const start = performance.now();
+    function frame(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+    el.textContent = '0' + suffix;
+    requestAnimationFrame(frame);
+  }
+
+  const counterEls = document.querySelectorAll('.home__stat-num, .about__stat-num');
+  if ('IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counterEls.forEach(el => counterObserver.observe(el));
+  }
+
+  /* ---------- 5. 3D TILT (hero image) ---------- */
+  const heroFrame = document.querySelector('.home__img-frame');
+  if (heroFrame && finePointer && !reducedMotion) {
+    const MAX_TILT = 8;
+    heroFrame.style.transition = 'transform 0.25s ease-out';
+    heroFrame.style.willChange = 'transform';
+
+    heroFrame.addEventListener('mousemove', (e) => {
+      const rect = heroFrame.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width  - 0.5;
+      const py = (e.clientY - rect.top)  / rect.height - 0.5;
+      heroFrame.style.transform =
+        'perspective(900px) rotateY(' + (px * MAX_TILT).toFixed(2) + 'deg)' +
+        ' rotateX(' + (-py * MAX_TILT).toFixed(2) + 'deg)';
+    });
+
+    heroFrame.addEventListener('mouseleave', () => {
+      heroFrame.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
+  /* ---------- 6. SPOTLIGHT CARDS ---------- */
+  if (finePointer) {
+    document.querySelectorAll('.work__card, .skills__card, .education__card, .contact__card')
+      .forEach(card => {
+        const glow = document.createElement('span');
+        glow.className = 'card-spotlight';
+        glow.setAttribute('aria-hidden', 'true');
+        card.appendChild(glow);
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          glow.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          glow.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+  }
+
+  /* ---------- 7. BUTTON RIPPLE ---------- */
+  document.querySelectorAll('.button, .work__toggle').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      if (reducedMotion) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.width  = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top  = (e.clientY - rect.top  - size / 2) + 'px';
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 650);
+    });
+  });
+
+  /* ---------- 8. BACK TO TOP ---------- */
+  const topLabels = {
+    en: 'Back to top', fr: 'Retour en haut', ar: 'العودة إلى الأعلى',
+    es: 'Volver arriba', de: 'Nach oben'
+  };
+  const topBtn = document.createElement('button');
+  topBtn.type = 'button';
+  topBtn.className = 'back-to-top';
+  topBtn.setAttribute('aria-label', topLabels[lang] || topLabels.en);
+  topBtn.innerHTML = "<i class='bx bx-chevron-up'></i>";
+  document.body.appendChild(topBtn);
+
+  topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+
+  window.addEventListener('scroll', () => {
+    topBtn.classList.toggle('visible', window.scrollY > 600);
+  }, { passive: true });
+})();
